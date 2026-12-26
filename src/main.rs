@@ -4,7 +4,11 @@ use clap::Parser;
 use cli_timezone_converter::{convert_to_zones, now_in_tz, parse_datetime, parse_tz};
 
 #[derive(Parser, Debug)]
-#[command(name = "cli-timezone-converter", version, about = "Convert timestamps across IANA time zones")]
+#[command(
+    name = "cli-timezone-converter",
+    version,
+    about = "Convert timestamps across IANA time zones"
+)]
 struct Cli {
     /// Source IANA timezone (e.g. Asia/Kolkata, UTC, America/New_York)
     #[arg(short = 'f', long = "from", default_value = "UTC")]

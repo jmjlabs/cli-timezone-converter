@@ -25,16 +25,25 @@ pub fn parse_datetime(input: &str, from_tz: Tz) -> Result<DateTime<Tz>, String> 
         return Ok(dt.with_timezone(&from_tz));
     }
 
-    for fmt in ["%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%dT%H:%M"] {
+    for fmt in [
+        "%Y-%m-%d %H:%M:%S",
+        "%Y-%m-%d %H:%M",
+        "%Y-%m-%dT%H:%M:%S",
+        "%Y-%m-%dT%H:%M",
+    ] {
         if let Ok(naive) = NaiveDateTime::parse_from_str(trimmed, fmt) {
             return from_tz
                 .from_local_datetime(&naive)
                 .earliest()
-                .ok_or_else(|| format!("ambiguous or nonexistent local time in {from_tz}: '{trimmed}'"));
+                .ok_or_else(|| {
+                    format!("ambiguous or nonexistent local time in {from_tz}: '{trimmed}'")
+                });
         }
     }
 
-    Err(format!("invalid datetime '{trimmed}' (expected RFC3339 or 'YYYY-MM-DD HH:MM')"))
+    Err(format!(
+        "invalid datetime '{trimmed}' (expected RFC3339 or 'YYYY-MM-DD HH:MM')"
+    ))
 }
 
 pub fn convert_to_zones(dt: DateTime<Tz>, targets: &[Tz]) -> Vec<ConversionResult> {
