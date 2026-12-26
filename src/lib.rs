@@ -1,6 +1,9 @@
 use chrono::{DateTime, NaiveDateTime, TimeZone, Utc};
 use chrono_tz::Tz;
 
+#[cfg(feature = "wasm")]
+pub mod wasm;
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ConversionResult {
     pub zone: String,

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cli-timezone-converter — IANA Timezone & DST Converter | @jmjlabs</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <div class="eyebrow">@jmjlabs // CLI Utilities (Rust + WebAssembly)</div>
+      <h1>cli-timezone-converter</h1>
+      <p class="subtitle">Converts RFC 3339 or local timestamps across IANA zones (<code>chrono-tz</code>) with full historical and DST offset rules.</p>
+    </div>
+    <div id="wasmStatus" class="runtime-badge">Booting Rust WASM Runtime...</div>
+  </header>
+
+  <main class="grid-layout">
+    <section class="panel">
+      <div class="panel-title"><span>Source &amp; Targets</span><span>IANA chrono-tz</span></div>
+      <div class="preset-bar">
+        <button type="button" data-dt="">Use Current Time</button>
+        <button type="button" data-dt="2026-12-14 17:30">Winter (IST → Global)</button>
+        <button type="button" data-dt="2026-07-14 17:30">Summer DST</button>
+      </div>
+      <div class="inline-fields">
+        <div class="field-group">
+          <label for="dtInput">DateTime (blank = now)</label>
+          <input id="dtInput" type="text" value="2026-12-14 17:30" />
+        </div>
+        <div class="field-group">
+          <label for="fromTz">Source Timezone</label>
+          <input id="fromTz" type="text" value="Asia/Kolkata" />
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="targetsInput">Target Zones (comma-separated)</label>
+        <input id="targetsInput" type="text" value="UTC, America/New_York, America/Los_Angeles, Europe/London, Asia/Tokyo" />
+      </div>
+      <button id="runBtn" type="button" class="btn-primary">Convert Timezones</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><span>Converted Times</span><span id="countBadge">0 zones</span></div>
+      <div id="terminalOut" class="terminal-box">Waiting for Rust WASM runtime...</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Jinto Josan — Independent Solution Architect &amp; Systems Engineer</span>
+    <span><a href="https://github.com/jmjlabs/cli-timezone-converter">github.com/jmjlabs/cli-timezone-converter</a> &middot; <a href="https://jinto-josan.github.io">jinto-josan.github.io</a></span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
