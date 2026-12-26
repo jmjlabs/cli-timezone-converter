@@ -27,7 +27,7 @@ pub fn convert_time(datetime: &str, from_tz_name: &str, targets_csv: &str, now_m
     let from_tz = match parse_tz(from_tz_name) {
         Ok(tz) => tz,
         Err(e) => {
-            return format!("{\"ok\":false,\"error\":\"{}\"}", escape_json(&e));
+            return format!("{{\"ok\":false,\"error\":\"{}\"}}", escape_json(&e));
         }
     };
 
@@ -39,7 +39,7 @@ pub fn convert_time(datetime: &str, from_tz_name: &str, targets_csv: &str, now_m
         match parse_datetime(datetime, from_tz) {
             Ok(d) => d,
             Err(e) => {
-                return format!("{\"ok\":false,\"error\":\"{}\"}", escape_json(&e));
+                return format!("{{\"ok\":false,\"error\":\"{}\"}}", escape_json(&e));
             }
         }
     };
@@ -53,7 +53,7 @@ pub fn convert_time(datetime: &str, from_tz_name: &str, targets_csv: &str, now_m
         match parse_tz(name) {
             Ok(tz) => targets.push(tz),
             Err(e) => {
-                return format!("{\"ok\":false,\"error\":\"{}\"}", escape_json(&e));
+                return format!("{{\"ok\":false,\"error\":\"{}\"}}", escape_json(&e));
             }
         }
     }
@@ -70,7 +70,7 @@ pub fn convert_time(datetime: &str, from_tz_name: &str, targets_csv: &str, now_m
     }
 
     format!(
-        "{\"ok\":true,\"count\":{},\"output\":\"{}\"}",
+        "{{\"ok\":true,\"count\":{},\"output\":\"{}\"}}",
         results.len(),
         escape_json(&lines)
     )
